@@ -1,153 +1,175 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>☕ Bir Fincan Kahve & Kitap 🤎</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            background-color: #2C1A12; /* Koyu kavrulmuş kahve tonu */
-            color: #F5EBE0; /* Sıcak süt köpüğü kremi */
-            font-family: 'Georgia', serif;
-            line-height: 1.7;
-        }
-        header {
-            background: linear-gradient(135deg, #3E2723, #4E342E);
-            padding: 50px 20px;
-            text-align: center;
-            border-bottom: 2px solid #8D6E63;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
-        }
-        header h1 {
-            font-size: 2.3rem;
-            color: #E6CCB2; /* Latte tonu */
-            margin-bottom: 10px;
-        }
-        header p {
-            font-size: 1.1rem;
-            color: #D7CCC8;
-            font-style: italic;
-        }
-        nav {
-            background-color: #3E2723;
-            padding: 15px;
-            text-align: center;
-            border-bottom: 1px solid #5D4037;
-        }
-        nav a {
-            color: #E6CCB2;
-            text-decoration: none;
-            margin: 0 15px;
-            font-weight: bold;
-            font-size: 1rem;
-        }
-        nav a:hover {
-            color: #FFFFFF;
-        }
-        .container {
-            max-width: 850px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
-        .kart {
-            background-color: #4E342E; /* Sütlü kahve kart rengi */
-            border: 1px solid #795548;
-            border-radius: 16px;
-            padding: 30px;
-            margin-bottom: 30px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-        }
-        .kart h2 {
-            color: #DDB892; /* Karamel kahve başlık */
-            margin-bottom: 12px;
-            font-size: 1.5rem;
-            border-bottom: 1px dashed #8D6E63;
-            padding-bottom: 8px;
-        }
-        .kart p {
-            color: #F5EBE0;
-            margin-bottom: 15px;
-        }
-        .etiket {
-            display: inline-block;
-            background-color: #6D4C41;
-            color: #F5EBE0;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 0.85rem;
-            margin-right: 8px;
-        }
-        .buton {
-            display: inline-block;
-            margin-top: 10px;
-            padding: 10px 22px;
-            background-color: #DDB892;
-            color: #2C1A12;
-            text-decoration: none;
-            border-radius: 25px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-        .buton:hover {
-            background-color: #EDE0D4;
-        }
-        footer {
-            background-color: #1F120C;
-            color: #BCAAA4;
-            text-align: center;
-            padding: 25px 15px;
-            margin-top: 50px;
-            border-top: 1px solid #4E342E;
-            font-size: 0.95rem;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bir Fincan Kahve &amp; Kitap</title>
+  <style>
+    :root {
+      --arka-plan: #f6efe6;
+      --ust-bant: #4a2c18;
+      --kart-bg: #ffffff;
+      --metin-ana: #2b1d14;
+      --metin-ikincil: #5c493d;
+      --vurgu: #8c5230;
+      --vurgu-koyu: #6f3e22;
+      --kenarlik: #e2d1be;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background-color: var(--arka-plan);
+      color: var(--metin-ana);
+      line-height: 1.65;
+    }
+
+    header {
+      background-color: var(--ust-bant);
+      color: #fffaf4;
+      padding: 32px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--vurgu);
+    }
+
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.8rem;
+    }
+
+    header p {
+      margin: 0;
+      color: #f3e5d6;
+      font-size: 1rem;
+    }
+
+    nav {
+      background-color: var(--kart-bg);
+      border-bottom: 1px solid var(--kenarlik);
+      padding: 12px 16px;
+      text-align: center;
+    }
+
+    nav a {
+      color: var(--vurgu-koyu);
+      text-decoration: none;
+      font-weight: 600;
+      margin: 0 12px;
+      display: inline-block;
+      padding: 4px 0;
+    }
+
+    nav a:hover {
+      color: var(--vurgu);
+      text-decoration: underline;
+    }
+
+    main {
+      max-width: 820px;
+      margin: 28px auto;
+      padding: 0 16px;
+    }
+
+    .kart {
+      background-color: var(--kart-bg);
+      border: 1px solid var(--kenarlik);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 8px rgba(74, 44, 24, 0.05);
+    }
+
+    .kart h2 {
+      margin-top: 0;
+      margin-bottom: 10px;
+      color: var(--vurgu-koyu);
+      font-size: 1.3rem;
+    }
+
+    .kart p {
+      margin-top: 0;
+      margin-bottom: 14px;
+      color: var(--metin-ikincil);
+    }
+
+    .liste {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--metin-ana);
+    }
+
+    .liste li {
+      margin-bottom: 8px;
+    }
+
+    .buton {
+      display: inline-block;
+      background-color: var(--vurgu);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .buton:hover {
+      background-color: var(--vurgu-koyu);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 16px;
+      color: var(--metin-ikincil);
+      font-size: 0.9rem;
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <h1>Bir Fincan Kahve &amp; Kitap</h1>
+    <p>Sıcak bir kahve eşliğinde seçtiğim kitaplar ve okuma notları</p>
+  </header>
 
-    <header>
-        <h1>☕ Bir Fincan Kahve & Kitap 🤎</h1>
-        <p>Taze çekilmiş kahve kokusu ve satır aralarında kaybolan hikayeler... ☕🤎</p>
-    </header>
+  <nav>
+    <a href="#kitaplar">Kitap Önerileri</a>
+    <a href="#kahveler">Kahve Notları</a>
+    <a href="#hakkinda">Hakkında</a>
+  </nav>
 
-    <nav>
-        <a href="#hosgeldiniz">☕ Ana Sayfa</a>
-        <a href="#kahveler">🤎 Kahve Köşesi</a>
-        <a href="#kitaplar">📚 Kitap Önerileri</a>
-    </nav>
+  <main>
+    <section class="kart" id="kitaplar">
+      <h2>Kitap Önerileri</h2>
+      <p>Okurken keyif aldığım ve paylaşmak istediğim kitaplar:</p>
+      <ul class="liste">
+        <li><strong>Kitap Adı 1:</strong> Kısa notunuz veya beğendiğiniz bir cümle.</li>
+        <li><strong>Kitap Adı 2:</strong> Kısa notunuz veya beğendiğiniz bir cümle.</li>
+        <li><strong>Kitap Adı 3:</strong> Kısa notunuz veya beğendiğiniz bir cümle.</li>
+      </ul>
+    </section>
 
-    <div class="container">
-        
-        <div class="kart" id="hosgeldiniz">
-            <h2>☕ Hoş Geldiniz 🤎</h2>
-            <p>Günün yorgunluğunu sıcak bir fincan kahve ve iyi bir kitapla geride bırakmak isteyenlerin buluşma noktasına hoş geldin. Burada hem favori kahve tariflerini hem de ruhuna dokunacak kitap notlarını bulacaksın. 🤎</p>
-            <span class="etiket">☕ Sıcak Atmosfer</span>
-            <span class="etiket">🤎 Kahve Tutkusu</span>
-            <span class="etiket">📖 Huzurlu Satırlar</span>
-        </div>
+    <section class="kart" id="kahveler">
+      <h2>Kahve Notları</h2>
+      <p>Kitap okurken en iyi eşlikçi olduğunu düşündüğüm kahveler:</p>
+      <ul class="liste">
+        <li><strong>Filtre Kahve:</strong> Uzun okumalarda yumuşak içimiyle öne çıkar.</li>
+        <li><strong>Latte:</strong> Sütlü ve dengeli tadıyla sakin akşamlar için idealdir.</li>
+        <li><strong>Türk Kahvesi:</strong> Kısa ama keyifli okuma molalarının vazgeçilmezidir.</li>
+      </ul>
+      <a class="buton" href="#hakkinda">Sayfa Hakkında</a>
+    </section>
 
-        <div class="kart" id="kahveler">
-            <h2>☕ Günün Kahvesi: Tarçınlı Sütlü Latte 🤎</h2>
-            <p>Soğuk günlerde içini ısıtacak yumuşak içimli bir öneri: Taze demlenmiş espresso üzerine kadifemsi ısıtılmış süt ve tutam tarçın. Yanına en sevdiğin kitabı almayı unutma! ☕🤎</p>
-            <a href="#kitaplar" class="buton">Kitap Önerilerine Geç ☕</a>
-        </div>
+    <section class="kart" id="hakkinda">
+      <h2>Hakkında</h2>
+      <p>Bu sayfa, kahve ve kitap tutkusunu bir araya getirmek amacıyla hazırlanmış kişisel web ödevi sayfasıdır.</p>
+    </section>
+  </main>
 
-        <div class="kart" id="kitaplar">
-            <h2>🤎 Haftanın Kitap Seçkisi ☕</h2>
-            <p>Kahvene eşlik edecek sürükleyici romanlar, altını çizeceğin alıntılar ve dingin akşamlar için seçtiğimiz kitap listeleri çok yakında burada yer alacak. 🤎☕</p>
-            <span class="etiket">📚 Klasikler</span>
-            <span class="etiket">☕ Denemeler</span>
-        </div>
-
-    </div>
-
-    <footer>
-        <p>☕ Bir Fincan Kahve & Kitap 🤎 | Sevgi ve kahve kokusuyla hazırlandı 🤎☕</p>
-    </footer>
-
+  <footer>
+    Bir Fincan Kahve &amp; Kitap — GitHub Pages ile yayınlandı.
+  </footer>
 </body>
-</html> 
+</html>
