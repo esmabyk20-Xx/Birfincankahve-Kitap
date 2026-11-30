@@ -103,7 +103,17 @@
     }
 
     .liste li {
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .alinti {
+      background-color: #faf5ef;
+      border-left: 4px solid var(--vurgu);
+      padding: 12px 16px;
+      margin: 14px 0 0 0;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: var(--metin-ikincil);
     }
 
     .buton {
@@ -114,6 +124,7 @@
       padding: 10px 16px;
       border-radius: 8px;
       font-weight: 600;
+      margin-top: 8px;
     }
 
     .buton:hover {
@@ -131,7 +142,7 @@
 <body>
   <header>
     <h1>Bir Fincan Kahve &amp; Kitap</h1>
-    <p>Sıcak bir kahve eşliğinde seçtiğim kitaplar ve okuma notları</p>
+    <p>Sıcak bir kahve eşliğinde seçtiğim Türk edebiyatı klasikleri ve okuma notları</p>
   </header>
 
   <nav>
@@ -143,28 +154,32 @@
   <main>
     <section class="kart" id="kitaplar">
       <h2>Kitap Önerileri</h2>
-      <p>Okurken keyif aldığım ve paylaşmak istediğim kitaplar:</p>
+      <p>Türk edebiyatından okurken derin izler bırakan favori kitaplarım:</p>
       <ul class="liste">
-        <li><strong>Kitap Adı 1:</strong> Kısa notunuz veya beğendiğiniz bir cümle.</li>
-        <li><strong>Kitap Adı 2:</strong> Kısa notunuz veya beğendiğiniz bir cümle.</li>
-        <li><strong>Kitap Adı 3:</strong> Kısa notunuz veya beğendiğiniz bir cümle.</li>
+        <li><strong>Kürk Mantolu Madonna — Sabahattin Ali:</strong> İnsanın iç dünyasını, yalnızlığını ve sessiz bir sevdayı sade ama sarsıcı bir dille anlatan başyapıt.</li>
+        <li><strong>Saatleri Ayarlama Enstitüsü — Ahmet Hamdi Tanpınar:</strong> Doğu ile Batı arasında kalmış modernleşme sancılarını ince bir mizah ve ironiyle ele alan eşsiz bir roman.</li>
+        <li><strong>Tutunamayanlar — Oğuz Atay:</strong> Bireyin toplumla ve kendisiyle hesaplaşmasını çok katmanlı ve özgün bir anlatımla sunan kült eser.</li>
+        <li><strong>İnce Memed — Yaşar Kemal:</strong> Torosların doğasını, adalet arayışını ve insan direncini destansı bir üslupla anlatan unutulmaz bir hikâye.</li>
       </ul>
+      <div class="alinti">
+        “Dünyada her şeye kıymet biçilebilir, ama insanın eserine kıymet biçilemez.” — Sabahattin Ali
+      </div>
     </section>
 
     <section class="kart" id="kahveler">
       <h2>Kahve Notları</h2>
-      <p>Kitap okurken en iyi eşlikçi olduğunu düşündüğüm kahveler:</p>
+      <p>Kitap okurken en iyi eşlikçi olduğunu düşündüğüm kahve ve kitap eşleşmeleri:</p>
       <ul class="liste">
-        <li><strong>Filtre Kahve:</strong> Uzun okumalarda yumuşak içimiyle öne çıkar.</li>
-        <li><strong>Latte:</strong> Sütlü ve dengeli tadıyla sakin akşamlar için idealdir.</li>
-        <li><strong>Türk Kahvesi:</strong> Kısa ama keyifli okuma molalarının vazgeçilmezidir.</li>
+        <li><strong>Türk Kahvesi &amp; Kürk Mantolu Madonna:</strong> Ağır ağır yudumlanan orta şekerli bir Türk kahvesi, dingin ve duygusal anlatımlı romanların en güzel eşlikçisidir.</li>
+        <li><strong>Filtre Kahve &amp; Tutunamayanlar:</strong> Uzun soluklu ve dikkat isteyen okumalarda yumuşak içimli filtre kahve zihni taze tutar.</li>
+        <li><strong>Latte &amp; Saatleri Ayarlama Enstitüsü:</strong> Sütlü ve dengeli tadıyla keyifli akşamüstü okumalarına sıcaklık katar.</li>
       </ul>
       <a class="buton" href="#hakkinda">Sayfa Hakkında</a>
     </section>
 
     <section class="kart" id="hakkinda">
       <h2>Hakkında</h2>
-      <p>Bu sayfa, kahve ve kitap tutkusunu bir araya getirmek amacıyla hazırlanmış kişisel web ödevi sayfasıdır.</p>
+      <p>Bu web sitesi, Türk edebiyatının seçkin eserlerini ve kahve kültürünü bir araya getirmek amacıyla hazırlanmış kişisel web tasarımı ödevi sayfasıdır.</p>
     </section>
   </main>
 
