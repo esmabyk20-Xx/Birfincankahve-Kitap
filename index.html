@@ -16,7 +16,6 @@
       --ink-sepia: #4a3528;
       --ink-faded: #755d4c;
       --oxblood: #6e261e;
-      --oxblood-soft: rgba(110, 38, 30, 0.08);
       --brass-line: #b59668;
       --border-double: #8c6d46;
       --read-green: #275c38;
@@ -46,7 +45,7 @@
       line-height: 1.82;
     }
 
-    h1, h2, h3, .mecmua-display {
+    h1, h2, h3 {
       font-family: 'Cormorant Garamond', Georgia, serif;
       color: var(--ink-black);
     }
@@ -92,14 +91,14 @@
     nav ul {
       list-style: none;
       display: flex;
-      gap: 18px;
+      gap: 16px;
       flex-wrap: wrap;
     }
 
     nav a {
       text-decoration: none;
       color: var(--ink-sepia);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-style: italic;
       font-weight: 600;
       padding-bottom: 2px;
@@ -112,7 +111,7 @@
       border-bottom-color: var(--oxblood);
     }
 
-    /* Mecmua Kapak / Başlık Levhası */
+    /* Mecmua Kapak Levhası */
     .hero {
       max-width: 1060px;
       margin: 34px auto 24px;
@@ -146,7 +145,6 @@
       line-height: 1.18;
       text-align: center;
       margin-bottom: 18px;
-      color: var(--ink-black);
     }
 
     .hero-divider {
@@ -229,6 +227,46 @@
       font-size: 0.92rem;
       font-style: italic;
       color: var(--ink-sepia);
+    }
+
+    /* Kitap Köşesi Galerisi */
+    .book-corner-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      position: relative;
+      z-index: 1;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .photo-frame {
+      background: var(--paper-bg);
+      border: 1px solid var(--border-double);
+      padding: 10px;
+      box-shadow: 0 6px 16px rgba(35, 25, 20, 0.06);
+      transition: transform 0.2s ease;
+    }
+
+    .photo-frame:hover {
+      transform: translateY(-3px);
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      display: block;
+      border: 1px solid var(--brass-line);
+    }
+
+    .photo-caption {
+      margin-top: 10px;
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-black);
     }
 
     /* Tarif Seçim Butonları & Kutusu */
@@ -622,6 +660,7 @@
           <li><a href="#okuma-rutini">25 Dakika</a></li>
           <li><a href="#turk-kahvesi">Türk Kahvesi</a></li>
           <li><a href="#cookie-tarifi">Tarif Köşesi</a></li>
+          <li><a href="#kitap-kosesi">Kitap Köşesi</a></li>
           <li><a href="#yazar-sozleri">Sözler</a></li>
           <li><a href="#mood-oneri">Mood Kitaplığı</a></li>
           <li><a href="#okudum-testi">Okuma Testi</a></li>
@@ -752,7 +791,21 @@
       </div>
     </section>
 
-    <!-- Bölüm 4: Tıklamalı Yazar Sözleri Kartları -->
+    <!-- Bölüm 4: Tıklayınca Açılan Kitap Köşesi -->
+    <section id="kitap-kosesi" class="card">
+      <span class="section-tag">Kendi Kadrajımdan</span>
+      <h2>Kitap Köşesi</h2>
+      <p>
+        Kendi çektiğim kitap ve kahve karelerini görmek için aşağıdaki butona tıklayın.
+      </p>
+
+      <div class="interactive-area">
+        <button id="toggleBookCornerBtn" class="btn" type="button">❧ Kitap Köşesini Aç</button>
+        <div id="bookCornerGallery" class="book-corner-grid hidden"></div>
+      </div>
+    </section>
+
+    <!-- Bölüm 5: Tıklamalı Yazar Sözleri Kartları -->
     <section id="yazar-sozleri" class="card">
       <span class="section-tag">Edebiyatın İzinde</span>
       <h2>Yazarların Kaleminden Kitap Sözleri</h2>
@@ -773,7 +826,7 @@
       </div>
     </section>
 
-    <!-- Bölüm 5: Mood'unu Seç (Sürpriz Yazar ve 5 Kitap) -->
+    <!-- Bölüm 6: Mood'unu Seç (Sürpriz Yazar ve 5 Kitap) -->
     <section id="mood-oneri" class="card">
       <span class="section-tag">Kişisel Okuma Rehberi</span>
       <h2>Moodunu Seç, Sana Özel Yazar ve Kitaplar Gelsin</h2>
@@ -790,7 +843,7 @@
       </div>
     </section>
 
-    <!-- Bölüm 6: Tıklamalı Okudum / Okumadım Testi -->
+    <!-- Bölüm 7: Tıklamalı Okudum / Okumadım Testi -->
     <section id="okudum-testi" class="card">
       <span class="section-tag">Kendini Dene</span>
       <h2>Okudum / Okumadım Testi</h2>
@@ -828,7 +881,41 @@
   </footer>
 
   <script>
-    // 0. TARİF BUTONLARI (COOKIE & ELMALI KURABİYE)
+    // KİTAP KÖŞESİ GALERİSİ (DEPOYA YÜKLENEN 5 FOTOĞRAF)
+    const bookCornerPhotos = [
+      { src: "IMG-20261212-WA0051.jpg", caption: "Kitap Köşesinden Kare 1" },
+      { src: "IMG-20261212-WA0052.jpg", caption: "Kitap Köşesinden Kare 2" },
+      { src: "IMG-20261212-WA0056.jpg", caption: "Kitap Köşesinden Kare 3" },
+      { src: "IMG-20261212-WA0058.jpg", caption: "Kitap Köşesinden Kare 4" },
+      { src: "IMG-20261212-WA0059.jpg", caption: "Kitap Köşesinden Kare 5" }
+    ];[span_2](start_span)[span_2](end_span)
+
+    const toggleBookCornerBtn = document.getElementById("toggleBookCornerBtn");
+    const bookCornerGallery = document.getElementById("bookCornerGallery");
+    let isBookCornerOpen = false;
+
+    toggleBookCornerBtn.addEventListener("click", () => {
+      isBookCornerOpen = !isBookCornerOpen;
+      if (isBookCornerOpen) {
+        bookCornerGallery.innerHTML = "";
+        bookCornerPhotos.forEach(photo => {
+          const item = document.createElement("figure");
+          item.className = "photo-frame";
+          item.innerHTML = `
+            <img src="${photo.src}" alt="${photo.caption}" />
+            <figcaption class="photo-caption">${photo.caption}</figcaption>
+          `;
+          bookCornerGallery.appendChild(item);
+        });
+        bookCornerGallery.classList.remove("hidden");
+        toggleBookCornerBtn.textContent = "✕ Kitap Köşesini Kapat";
+      } else {
+        bookCornerGallery.classList.add("hidden");
+        toggleBookCornerBtn.textContent = "❧ Kitap Köşesini Aç";
+      }
+    });
+
+    // TARİF BUTONLARI (COOKIE & ELMALI KURABİYE)
     const showCookieBtn = document.getElementById("showCookieBtn");
     const showAppleBtn = document.getElementById("showAppleBtn");
     const cookieRecipePanel = document.getElementById("cookieRecipePanel");
