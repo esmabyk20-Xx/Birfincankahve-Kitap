@@ -91,14 +91,14 @@
     nav ul {
       list-style: none;
       display: flex;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     nav a {
       text-decoration: none;
       color: var(--ink-sepia);
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-style: italic;
       font-weight: 600;
       padding-bottom: 2px;
@@ -626,6 +626,117 @@
       border-color: var(--unread-amber);
     }
 
+    /* Etkileşimli Alan 4: Okur Defteri (Ziyaretçilerin Okuduğu Kitapları Ekleme) */
+    .reader-log-box {
+      margin-top: 20px;
+      background: var(--paper-bg);
+      border: 1px solid var(--border-double);
+      padding: 26px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .reader-form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink-sepia);
+      font-style: italic;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--paper-light);
+      border: 1px solid var(--border-double);
+      font-family: 'Lora', serif;
+      font-size: 0.92rem;
+      color: var(--ink-black);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      border-color: var(--oxblood);
+    }
+
+    .reader-entries-list {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .reader-entry-item {
+      background: var(--paper-light);
+      border: 1px solid rgba(140, 109, 70, 0.55);
+      border-left: 4px solid var(--oxblood);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .reader-entry-meta {
+      font-size: 0.82rem;
+      font-style: italic;
+      color: var(--oxblood);
+      margin-bottom: 4px;
+    }
+
+    .reader-entry-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--ink-black);
+    }
+
+    .reader-entry-author {
+      font-size: 0.92rem;
+      font-style: italic;
+      color: var(--ink-sepia);
+    }
+
+    .reader-entry-note {
+      margin-top: 6px;
+      font-size: 0.92rem;
+      color: var(--ink-black);
+    }
+
+    .delete-entry-btn {
+      background: transparent;
+      border: 1px solid var(--brass-line);
+      color: var(--ink-faded);
+      padding: 4px 10px;
+      font-family: 'Lora', serif;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .delete-entry-btn:hover {
+      background: var(--oxblood);
+      color: var(--paper-light);
+      border-color: var(--oxblood);
+    }
+
     .hidden {
       display: none !important;
     }
@@ -664,6 +775,7 @@
           <li><a href="#yazar-sozleri">Sözler</a></li>
           <li><a href="#mood-oneri">Mood Kitaplığı</a></li>
           <li><a href="#okudum-testi">Okuma Testi</a></li>
+          <li><a href="#okur-defteri">Okur Defteri</a></li>
         </ul>
       </nav>
     </div>
@@ -871,6 +983,43 @@
           <p id="quizScoreDesc" style="max-width: 560px; margin: 10px auto 22px; color: var(--ink-sepia); font-style: italic;"></p>
           <button id="restartQuizBtn" class="btn">↻ Testi Tekrar Çöz</button>
         </div>
+      </div>
+    </section>
+
+    <!-- Bölüm 8: Okur Defteri (Ziyaretçilerin Okuduğu Kitapları Ekleme Bölümü) -->
+    <section id="okur-defteri" class="card">
+      <span class="section-tag">Müşterek Kütüphane</span>
+      <h2>Okur Defteri: Sen Hangi Kitabı Okudun?</h2>
+      <p>
+        Sayfamızı ziyaret eden okurlar da kendi okudukları kitapları ve kısa izlenimlerini bu deftere kaydederek ortak okuma listemize katkıda bulunabilir.
+      </p>
+
+      <div class="reader-log-box">
+        <form id="readerBookForm">
+          <div class="reader-form">
+            <div class="form-group">
+              <label for="readerName">Adınız (İsteğe Bağlı)</label>
+              <input type="text" id="readerName" placeholder="Örn: Esma" />
+            </div>
+            <div class="form-group">
+              <label for="readerBookTitle">Kitap Adı *</label>
+              <input type="text" id="readerBookTitle" placeholder="Örn: Huzur" required />
+            </div>
+            <div class="form-group">
+              <label for="readerBookAuthor">Yazar Adı *</label>
+              <input type="text" id="readerBookAuthor" placeholder="Örn: Ahmet Hamdi Tanpınar" required />
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 16px;">
+            <label for="readerBookNote">Kitap Hakkında Kısa Notunuz</label>
+            <textarea id="readerBookNote" rows="2" placeholder="Bu kitap size ne hissettirdi veya en sevdiğiniz yönü neydi?"></textarea>
+          </div>
+
+          <button type="submit" class="btn">❧ Okuduğum Kitabı Deftere Ekle</button>
+        </form>
+
+        <div id="readerEntriesList" class="reader-entries-list"></div>
       </div>
     </section>
 
@@ -1117,7 +1266,7 @@
       moodButtonsContainer.appendChild(btn);
     });
 
-    // 3. OKUDUM / OKUMADIM TESTİ (15 KİTAP, SONRAKİ SORUDA RENK TEMİZLEME)
+    // 3. OKUDUM / OKUMADIM TESTİ (15 KİTAP)
     const quizBooks = [
       { author: "Rasim Özdenören", title: "Gül Yetiştiren Adam" },
       { author: "Reşat Nuri Güntekin", title: "Çalıkuşu" },
@@ -1223,6 +1372,101 @@
       readCount = 0;
       loadQuizQuestion(0);
     });
+
+    // 4. OKUR DEFTERİ (ZİYARETÇİLERİN OKUDUĞU KİTAPLARI EKLEME MODÜLÜ)
+    const readerBookForm = document.getElementById("readerBookForm");
+    const readerEntriesList = document.getElementById("readerEntriesList");
+    const STORAGE_KEY = "satirArasiOkurDefteri";
+
+    const defaultEntries = [
+      {
+        id: 1,
+        reader: "Esma",
+        title: "Ayaşlı ile Kiracıları",
+        author: "Memduh Şevket Esendal",
+        note: "Bir kahve eşliğinde eski Ankara'nın sıcacık insan manzaralarını okumak çok keyifliydi."
+      }
+    ];
+
+    function getSavedBooks() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultEntries));
+        return defaultEntries;
+      }
+      return JSON.parse(raw);
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, function(m) {
+        return ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;"
+        })[m];
+      });
+    }
+
+    function renderReaderBooks() {
+      const books = getSavedBooks();
+      readerEntriesList.innerHTML = "";
+
+      if (books.length === 0) {
+        readerEntriesList.innerHTML = `<p style="font-style: italic; color: var(--ink-faded);">Henüz deftere eklenmiş bir kitap yok. İlk kitabı sen ekleyebilirsin!</p>`;
+        return;
+      }
+
+      books.forEach(entry => {
+        const div = document.createElement("div");
+        div.className = "reader-entry-item";
+        div.innerHTML = `
+          <div>
+            <div class="reader-entry-meta">Okur: ${escapeHTML(entry.reader || "Misafir Okur")}</div>
+            <div class="reader-entry-title">${escapeHTML(entry.title)}</div>
+            <div class="reader-entry-author">— ${escapeHTML(entry.author)}</div>
+            ${entry.note ? `<p class="reader-entry-note">“${escapeHTML(entry.note)}”</p>` : ""}
+          </div>
+          <button type="button" class="delete-entry-btn" data-id="${entry.id}">Sil</button>
+        `;
+        readerEntriesList.appendChild(div);
+      });
+
+      document.querySelectorAll(".delete-entry-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idToRemove = Number(btn.getAttribute("data-id"));
+          const updated = getSavedBooks().filter(item => item.id !== idToRemove);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+          renderReaderBooks();
+        });
+      });
+    }
+
+    readerBookForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const reader = document.getElementById("readerName").value.trim() || "Misafir Okur";
+      const title = document.getElementById("readerBookTitle").value.trim();
+      const author = document.getElementById("readerBookAuthor").value.trim();
+      const note = document.getElementById("readerBookNote").value.trim();
+
+      if (!title || !author) return;
+
+      const books = getSavedBooks();
+      books.unshift({
+        id: Date.now(),
+        reader,
+        title,
+        author,
+        note
+      });
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(books));
+      readerBookForm.reset();
+      renderReaderBooks();
+    });
+
+    renderReaderBooks();
   </script>
 </body>
 </html>
